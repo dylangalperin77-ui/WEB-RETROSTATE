@@ -143,16 +143,19 @@
       { offset: .36, transform: `translateX(calc(58vw - ${30 + off}px))` },
       { offset: .43, transform: `translateX(calc(58vw - ${30 + off}px))` }
     ]);
-    /* Pac-Man: persecucion -> transformacion -> caza de vuelta */
+    /* Pac-Man: avanza entre los dos grupos, come la bola y caza a la derecha */
     play(document.querySelector('.actor-pac'), [
-      { offset: 0, transform: 'translateX(-80px)' },
-      { offset: .36, transform: 'translateX(calc(58vw - 30px))' },
-      { offset: .43, transform: 'translateX(calc(58vw - 30px))' },
-      { offset: .46, transform: 'translateX(calc(58vw - 30px))' },
-      { offset: .62, transform: 'translateX(20vw)' },
-      { offset: .76, transform: 'translateX(1vw)' },
-      { offset: .86, transform: 'translateX(-80px)' },
-      { offset: 1, transform: 'translateX(-80px)' }
+      { offset: 0, transform: 'translateX(-80px)', opacity: 1 },
+      { offset: .36, transform: 'translateX(calc(58vw - 30px))', opacity: 1 },
+      { offset: .43, transform: 'translateX(calc(58vw - 30px))', opacity: 1 },
+      { offset: .46, transform: 'translateX(calc(58vw - 30px))', opacity: 1 },
+      { offset: .68, transform: 'translateX(calc(84vw - 47px))', opacity: 1 },
+      { offset: .80, transform: 'translateX(97vw)', opacity: 1 },
+      { offset: .86, transform: 'translateX(calc(100vw + 80px))', opacity: 1 },
+      { offset: .88, transform: 'translateX(calc(100vw + 80px))', opacity: 0 },
+      { offset: .96, transform: 'translateX(calc(100vw + 80px))', opacity: 0 },
+      { offset: .97, transform: 'translateX(-80px)', opacity: 0 },
+      { offset: 1, transform: 'translateX(-80px)', opacity: 1 }
     ]);
     play(document.querySelector('.pac-boost'), [
       { offset: 0, transform: 'scale(1)', filter: 'drop-shadow(0 0 0 rgba(255,210,26,0))' },
@@ -163,48 +166,51 @@
       { offset: .92, transform: 'scale(1)', filter: 'drop-shadow(0 0 0 rgba(255,210,26,0))' },
       { offset: 1, transform: 'scale(1)', filter: 'drop-shadow(0 0 0 rgba(255,210,26,0))' }
     ]);
+    /* Giro de 360 grados al transformarse */
     play(document.querySelector('.pac-flip'), [
-      { offset: 0, transform: 'scaleX(1)' },
-      { offset: .38, transform: 'scaleX(1)' },
-      { offset: .41, transform: 'scaleX(-1)' },
-      { offset: .86, transform: 'scaleX(-1)' },
-      { offset: .92, transform: 'scaleX(1)' },
-      { offset: 1, transform: 'scaleX(1)' }
+      { offset: 0, transform: 'rotate(0deg)' },
+      { offset: .37, transform: 'rotate(0deg)' },
+      { offset: .43, transform: 'rotate(360deg)' },
+      { offset: 1, transform: 'rotate(360deg)' }
     ]);
-    /* Fantasmas que huyen (rojo, rosa, celeste) */
-    [['.actor-g-red', 'calc(1vw - 10px)', .72],
-     ['.actor-g-pink', '5vw', .76],
-     ['.actor-g-cyan', '9vw', .80]].forEach(pair => {
+    /* Grupo izquierdo (rojo y rosa): persiguen de atras y huyen hacia la izquierda */
+    [['.actor-g-red', .70], ['.actor-g-pink', .64]].forEach(pair => {
       const el = document.querySelector(pair[0]);
       if (!el) return;
       const off = offOf(el);
       play(el, [
         ...chaseFrames(off),
-        { offset: .62, transform: `translateX(${pair[1]})` },
-        { offset: pair[2], transform: 'translateX(-90px)' },
+        { offset: pair[1], transform: 'translateX(-90px)' },
         { offset: 1, transform: `translateX(${-80 - off}px)` }
       ]);
     });
-    /* Naranja: cazado a los 62% del loop (puff y desaparece) */
-    const orange = document.querySelector('.actor-g-orange');
-    if (orange) {
-      const off = offOf(orange);
-      play(orange, [
-        { offset: 0, transform: `translateX(${-80 - off}px)`, opacity: 1 },
-        { offset: .36, transform: `translateX(calc(58vw - ${30 + off}px))`, opacity: 1 },
-        { offset: .43, transform: `translateX(calc(58vw - ${30 + off}px))`, opacity: 1 },
-        { offset: .62, transform: 'translateX(calc(20vw - 40px))', opacity: 1 },
-        { offset: .66, transform: 'translateX(calc(18vw - 40px))', opacity: 0 },
-        { offset: 1, transform: `translateX(${-80 - off}px)`, opacity: 0 }
+    /* Grupo derecho: celeste (cerca, cazado) y naranja (lejos, escapa por la derecha) */
+    const cyan = document.querySelector('.actor-g-cyan');
+    if (cyan) {
+      play(cyan, [
+        { offset: 0, transform: 'translateX(calc(100vw + 40px))', opacity: 1 },
+        { offset: .36, transform: 'translateX(calc(58vw + 56px))', opacity: 1 },
+        { offset: .43, transform: 'translateX(calc(58vw + 56px))', opacity: 1 },
+        { offset: .68, transform: 'translateX(84vw)', opacity: 1 },
+        { offset: .71, transform: 'translateX(85vw)', opacity: 0 },
+        { offset: 1, transform: 'translateX(calc(100vw + 40px))', opacity: 0 }
       ]);
-      play(orange.querySelector('.ghost-caught'), [
+      play(cyan.querySelector('.ghost-caught'), [
         { offset: 0, transform: 'scale(1)' },
-        { offset: .61, transform: 'scale(1)' },
-        { offset: .635, transform: 'scale(1.55)' },
-        { offset: .66, transform: 'scale(.3)' },
+        { offset: .67, transform: 'scale(1)' },
+        { offset: .685, transform: 'scale(1.55)' },
+        { offset: .70, transform: 'scale(.3)' },
         { offset: 1, transform: 'scale(.3)' }
       ]);
     }
+    play(document.querySelector('.actor-g-orange'), [
+      { offset: 0, transform: 'translateX(calc(100vw + 170px))' },
+      { offset: .36, transform: 'translateX(calc(58vw + 124px))' },
+      { offset: .43, transform: 'translateX(calc(58vw + 124px))' },
+      { offset: .68, transform: 'translateX(calc(84vw + 70px))' },
+      { offset: .80, transform: 'translateX(calc(100vw + 60px))' },
+      { offset: 1, transform: 'translateX(calc(100vw + 170px))' }
+    ]);
     /* Cara normal <-> asustada + parpadeo de aviso antes de recuperarse */
     document.querySelectorAll('.g-normal').forEach(el => play(el, [
       { offset: 0, opacity: 1 }, { offset: .42, opacity: 1 },
@@ -253,6 +259,24 @@
       { offset: .48, opacity: 0 },
       { offset: 1, opacity: 0 }
     ]);
+    /* Vida interna: Pac-Man mastica (abre/cierra la boca) y los fantasmas
+       zapatean, miran y se hamacan, cada uno con su ritmo */
+    document.querySelectorAll('.scene-actor .sprite').forEach((spr, i) => {
+      const isPac = spr.classList.contains('pac');
+      const bob = spr.animate([
+        { transform: isPac ? 'translateY(0)' : 'translateY(0) rotate(-2deg)' },
+        { transform: isPac ? 'translateY(-3px)' : 'translateY(-5px) rotate(2deg)' }
+      ], { duration: isPac ? 320 : 480, iterations: Infinity, easing: 'ease-in-out', direction: 'alternate' });
+      if (!isPac) bob.currentTime = (i * 130) % 480;
+      const f2 = spr.querySelector('.px-frame.f2');
+      if (f2) {
+        const swap = f2.animate([
+          { opacity: 0, offset: 0 }, { opacity: 0, offset: .49 },
+          { opacity: 1, offset: .5 }, { opacity: 1, offset: 1 }
+        ], { duration: isPac ? 360 : 440, iterations: Infinity, easing: 'linear' });
+        if (!isPac) swap.currentTime = (i * 110) % 440;
+      }
+    });
   }
 
   /* Marquesina de consolas: duplicar para loop perfecto */
