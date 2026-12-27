@@ -363,8 +363,6 @@
       gsap.from('.hero-left', { y: 34, opacity: 0, scale: .96, duration: .8, ease: 'power3.out', clearProps: 'all' });
     if (document.querySelector('.menu-card'))
       gsap.from('.menu-card', { x: 70, opacity: 0, duration: .7, stagger: .13, delay: .15, ease: 'power3.out', clearProps: 'transform,opacity' });
-    if (document.querySelector('.hero-menu-foot'))
-      gsap.from('.hero-menu-foot', { opacity: 0, duration: .6, delay: .3, clearProps: 'opacity' });
   }
   if (window.gsap && window.ScrollTrigger && !reducedMotion) {
     gsap.registerPlugin(ScrollTrigger);
