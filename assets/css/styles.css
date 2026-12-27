@@ -268,7 +268,7 @@ section{scroll-margin-top:calc(var(--nav-h) + 18px)}
     radial-gradient(circle at 30% 60%,rgba(0,229,255,.20),transparent 60%),
     radial-gradient(circle at 75% 30%,rgba(123,0,255,.22),transparent 60%);
 }
-.dev-stage{position:relative;z-index:1;aspect-ratio:953/624}
+.dev-stage{position:relative;z-index:1;aspect-ratio:953/617}
 .dev-stage::after{
   content:"";position:absolute;left:3%;right:3%;bottom:0;height:15%;z-index:0;pointer-events:none;
   background:radial-gradient(ellipse 95% 100% at 50% 100%,rgba(0,0,0,.5),transparent 68%);
