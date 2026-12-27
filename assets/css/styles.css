@@ -265,6 +265,10 @@ section{scroll-margin-top:calc(var(--nav-h) + 18px)}
   position:relative;display:inline-block;transform:translateX(-28px);
   max-width:620px;width:100%;
 }
+/* Pantallas anchas: centro del emblema RS = centro del logo del navbar */
+@media (min-width:1600px){
+  .logo-stage{transform:translateX(-219px)}
+}
 .logo-tilt{transform-style:preserve-3d;transition:transform .25s ease-out;will-change:transform}
 .logo-float{animation:logoFloat 4.2s ease-in-out infinite}
 @keyframes logoFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
