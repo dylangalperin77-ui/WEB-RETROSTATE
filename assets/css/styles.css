@@ -262,16 +262,18 @@ section{scroll-margin-top:calc(var(--nav-h) + 18px)}
 /* Izquierda: logo */
 .hero-left{text-align:center}
 .logo-stage{
-  position:relative;display:inline-block;transform:translateX(-6%);
+  position:relative;display:inline-block;
   max-width:620px;width:100%;
 }
 .logo-tilt{transform-style:preserve-3d;transition:transform .25s ease-out;will-change:transform}
 .logo-float{animation:logoFloat 4.2s ease-in-out infinite}
 @keyframes logoFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
 .hero-logo{
-  width:min(550px,100%);height:auto;margin-inline:auto;transform:translateZ(50px);
+  height:auto;margin-inline:auto;transform:translateZ(50px);
   filter:drop-shadow(0 0 22px rgba(255,184,0,.8)) drop-shadow(0 0 60px rgba(255,184,0,.35));
 }
+.hero-emblem{width:min(440px,88%)}
+.hero-wordmark{width:min(560px,97%);margin-top:clamp(10px,2vw,24px)}
 
 /* Derecha: menú gigante */
 .hero-menu{display:flex;flex-direction:column;gap:16px}
@@ -574,6 +576,8 @@ body.rainbow .hero-logo{animation:hueSpin 3.5s linear infinite,logoFloat 4.2s ea
 @media (max-width:920px){
   .hero-left{text-align:center}
   .logo-stage{margin-left:auto;transform:none}
+  .hero-emblem{width:min(330px,84%)}
+  .hero-wordmark{width:min(520px,94%);margin-top:12px}
 }
 @media (max-width:560px){
   body{font-size:17.5px}
