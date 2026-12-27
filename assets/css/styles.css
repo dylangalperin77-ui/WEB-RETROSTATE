@@ -268,21 +268,29 @@ section{scroll-margin-top:calc(var(--nav-h) + 18px)}
     radial-gradient(circle at 30% 60%,rgba(0,229,255,.20),transparent 60%),
     radial-gradient(circle at 75% 30%,rgba(123,0,255,.22),transparent 60%);
 }
-.dev-stage{position:relative;z-index:1;aspect-ratio:560/340}
+.dev-stage{position:relative;z-index:1;aspect-ratio:560/440}
+.energy-rings{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;filter:drop-shadow(0 0 14px rgba(0,160,255,.35))}
+.energy-rings .ring{transform-box:fill-box;transform-origin:center}
+.energy-rings .ring-left{animation:ringSpin 34s linear infinite}
+.energy-rings .ring-right{animation:ringSpinRev 42s linear infinite}
+@keyframes ringSpin{to{transform:rotate(360deg)}}
+@keyframes ringSpinRev{to{transform:rotate(-360deg)}}
 .dev-stage::before{
   content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
-  background:radial-gradient(ellipse 78% 64% at 50% 68%,rgba(0,140,255,.16),rgba(123,0,255,.10) 55%,transparent 72%);
+  background:
+    linear-gradient(180deg,transparent 76%,rgba(0,229,255,.07)),
+    radial-gradient(ellipse 78% 64% at 50% 68%,rgba(0,140,255,.16),rgba(123,0,255,.10) 55%,transparent 72%);
 }
 .dev-stage::after{
   content:"";position:absolute;left:3%;right:3%;bottom:0;height:15%;z-index:0;pointer-events:none;
   background:radial-gradient(ellipse 95% 100% at 50% 100%,rgba(0,0,0,.5),transparent 68%);
 }
 .dev{position:absolute;width:auto;height:auto;filter:drop-shadow(0 16px 22px rgba(0,0,0,.55))}
-.dev-ps5{width:17.5%;left:1.5%;bottom:6%}
-.dev-xbox{width:21%;left:64.6%;bottom:6%}
-.dev-genesis{width:19%;left:20.9%;bottom:6%}
-.dev-wii{width:11%;left:87.5%;bottom:6%}
-.dev-switch{width:21%;left:41.8%;bottom:6%}
+.dev-ps5{height:86%;left:6%;bottom:10%;z-index:1}
+.dev-xbox{height:74%;right:7%;bottom:12%;z-index:1}
+.dev-genesis{width:34%;left:1%;bottom:2%;z-index:2}
+.dev-wii{height:40%;right:2%;bottom:2%;z-index:2}
+.dev-switch{width:41%;left:31%;bottom:0%;z-index:3}
 .hero-cards{
   position:relative;z-index:2;width:min(1300px,94%);margin:46px auto 0;
   display:grid;grid-template-columns:repeat(3,1fr);gap:20px;
