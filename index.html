@@ -49,11 +49,39 @@
   <div id="cursor" aria-hidden="true"><span class="cursor-dot"></span></div>
 
   <!-- ═══════════ 1. BARRA SUPERIOR 8-BIT INFINITA ═══════════ -->
-  <div class="top-marquee" aria-label="Personajes retro animados recorriendo la pantalla">
-    <div class="marquee-track" id="spriteTrack">
-      <!-- Los sprites se generan con JS (assets/js/main.js) -->
-      <p class="marquee-fallback">PAC-MAN • FANTASMAS • MARIO • MEGA MAN • SONIC • SPACE INVADERS • RETRO STATE •</p>
+  <div class="top-marquee scene" aria-label="Animación retro: los fantasmas persiguen a Pac-Man; come la bola de poder, se transforma y los persigue de vuelta">
+    <!-- Escena animada en loop: sprites generados con JS (assets/js/main.js) -->
+    <p class="scene-fallback">PAC-MAN • FANTASMAS • BOLA DE PODER •</p>
+    <span class="power-pellet" aria-hidden="true"></span>
+    <span class="pellet-ring" aria-hidden="true"></span>
+    <span class="transform-flash" aria-hidden="true"></span>
+  <div class="scene-actor actor-g-red" aria-hidden="true">
+    <div class="ghost-faces">
+      <div class="g-normal"><span data-sprite="ghost" data-color="#FF3B30"></span></div>
+      <div class="g-scared"><div class="g-flash"><span data-sprite="scared"></span></div></div>
     </div>
+  </div>
+  <div class="scene-actor actor-g-pink" aria-hidden="true">
+    <div class="ghost-faces">
+      <div class="g-normal"><span data-sprite="ghost" data-color="#FF4FD8"></span></div>
+      <div class="g-scared"><div class="g-flash"><span data-sprite="scared"></span></div></div>
+    </div>
+  </div>
+  <div class="scene-actor actor-g-cyan" aria-hidden="true">
+    <div class="ghost-faces">
+      <div class="g-normal"><span data-sprite="ghost" data-color="#00E5FF"></span></div>
+      <div class="g-scared"><div class="g-flash"><span data-sprite="scared"></span></div></div>
+    </div>
+  </div>
+  <div class="scene-actor actor-g-orange" aria-hidden="true">
+    <div class="ghost-faces ghost-caught">
+      <div class="g-normal"><span data-sprite="ghost" data-color="#FF9500"></span></div>
+      <div class="g-scared"><div class="g-flash"><span data-sprite="scared"></span></div></div>
+    </div>
+  </div>
+  <div class="scene-actor actor-pac" aria-hidden="true">
+    <div class="pac-boost"><div class="pac-flip"><span data-sprite="pac"></span></div></div>
+  </div>
   </div>
 
   <!-- ═══════════ 2. NAVBAR FIJA ═══════════ -->

@@ -1,6 +1,6 @@
 /* ════════════════════════════════════════════════════════════
    RETRO STATE — Interactividad
-   Sprites 8-bit · Splash · Tilt · Magnetic · GSAP · Konami
+   Sprites 8-bit · Escena Pac-Man · Tilt · Magnetic · GSAP · Konami
    ════════════════════════════════════════════════════════════ */
 (function () {
   'use strict';
@@ -57,91 +57,6 @@
     f2[11] = '.XX.XX.XX.XX';
     return [f1, f2].map(rows => ({ rows, pal: { X: body, W: '#FFFFFF', P: pupil === 'P' ? '#1B2CC1' : pupil } }));
   }
-  const MARIO = (legs) => ([
-    '...RRRRRR...',
-    '..RRRRRRRRR.',
-    '.RRRRRRRRRRR',
-    '..SSSSSSSS..',
-    '..SBSSSSBS..',
-    '..SSSSSSSS..',
-    '...BBBBBB...',
-    '..RRUUUUURR.',
-    '.RRRUUUUURRR',
-    '.WWUUUUUUUWW',
-    '..UUUUUUUU..',
-    legs[0],
-    legs[1]
-  ]);
-  const MARIO_PAL = { R: '#E52521', S: '#FFC99B', B: '#6B3410', U: '#2B5CFF', W: '#FFFFFF' };
-
-  const MEGAMAN = [
-    '...CCCCCC...',
-    '..CCCCCCCC..',
-    '.CCCCCCCCCC.',
-    '.CCSSSSSSCC.',
-    '..SBBSSBBS..',
-    '...SSSSSS...',
-    '..CCCCCCCC..',
-    '.DDCCCCCCDD.',
-    '.DDDCCCCDDD.',
-    '..DDCCCCDD..',
-    '...CC..CC...',
-    '..CCC..CCC..',
-    '..BBB..BBB..'
-  ];
-  const MEGAMAN_PAL = { C: '#00A3FF', S: '#FFC99B', B: '#101038', D: '#123BFF' };
-
-  const SONIC = (run) => ([
-    '.....BBBBB....',
-    '...BBBBBBBBB..',
-    '.BBBBBBBBBBB..',
-    'BBBBBBBBBBBB..',
-    '..BBBSSSSSS...',
-    '...BSSSSSSSS..',
-    '....SSBBSSS...',
-    '.....SSSS.....',
-    '....BBBBBB....',
-    run[0],
-    run[1]
-  ]);
-  const SONIC_PAL = { B: '#245BFF', S: '#F5C78A' };
-
-  const INVADER_A = [
-    '..X.....X..',
-    '...X...X...',
-    '..XXXXXXX..',
-    '.XX.XXX.XX.',
-    'XXXXXXXXXXX',
-    'X.XXXXXXX.X',
-    'X.X.....X.X',
-    '...XX.XX...'
-  ];
-  const INVADER_B = INVADER_A.slice();
-  INVADER_B[6] = '..X.....X..';
-  INVADER_B[7] = '.XX...XX...';
-
-  const COIN = [
-    '...XXXX...',
-    '..XXXXXX..',
-    '.XXWXXXXX.',
-    '.XXXXXXXX.',
-    '.XXXXXXXX.',
-    '.XXXXXXXX.',
-    '.XXXXXXXX.',
-    '..XXXXXX..',
-    '...XXXX...'
-  ];
-  const HEART = [
-    '.XXX...XXX.',
-    'XXXXXXXXXXX',
-    'XXXXXXXXXXX',
-    '.XXXXXXXXX.',
-    '..XXXXXXX..',
-    '...XXXXX...',
-    '....XXX....',
-    '.....X.....'
-  ];
-
   function buildSprite(def) {
     const slot = document.createElement('span');
     slot.className = 'sprite-slot';
@@ -173,63 +88,49 @@
       spr.appendChild(el);
     });
 
-    if (def.trail) {
-      const trail = document.createElement('span');
-      trail.className = 'trail';
-      trail.innerHTML = '<i></i><i></i><i></i>';
-      spr.appendChild(trail);
-    }
     slot.appendChild(spr);
-    if (def.dotsAfter) {
-      const dots = document.createElement('span');
-      dots.className = 'pac-dots';
-      slot.appendChild(dots);
-      slot.style.flexDirection = 'row';
-      slot.style.alignItems = 'center';
-    }
-    if (def.label) {
-      const lab = document.createElement('span');
-      lab.className = 'sprite-label';
-      lab.textContent = def.label;
-      slot.appendChild(lab);
-    }
     return slot;
   }
 
-  const YELLOW_PAL = { X: '#FFD21A', o: '#050510' };
-  const SEQUENCE = [
-    { frames: [{ rows: PAC_OPEN, pal: YELLOW_PAL }, { rows: PAC_CLOSED, pal: YELLOW_PAL }], px: 3, cls: 'pac', trail: true, dotsAfter: true },
-    { frames: ghostFrames('#FF4FD8'), px: 3 },
-    { frames: [{ rows: COIN, pal: { X: '#FFB800', W: '#FFE9A8' } }], px: 2, cls: 'coin-spin' },
-    { frames: [{ rows: MARIO(['..UUU..UUU..', '.BBB....BBB.']), pal: MARIO_PAL }, { rows: MARIO(['....UUUU....', '...BBB.BBB..']), pal: MARIO_PAL }], px: 3 },
-    { frames: ghostFrames('#00E5FF'), px: 2 },
-    { frames: [{ rows: HEART, pal: { X: '#FF2B4A' } }], px: 2 },
-    { frames: [{ rows: INVADER_A, pal: { X: '#4ADE3A' } }, { rows: INVADER_B, pal: { X: '#4ADE3A' } }], px: 3, cls: 'jump' },
-    { frames: [{ rows: PAC_OPEN, pal: YELLOW_PAL }, { rows: PAC_CLOSED, pal: YELLOW_PAL }], px: 2, cls: 'pac', dotsAfter: true },
-    { frames: [{ rows: SONIC(['...BB..BB...', '..RRR..RRR..']), pal: SONIC_PAL }, { rows: SONIC(['....BBBB....', '...RRR.RRR..']), pal: SONIC_PAL }], px: 3, cls: 'jump' },
-    { frames: ghostFrames('#FF3B30'), px: 3 },
-    { frames: [{ rows: MEGAMAN, pal: MEGAMAN_PAL }], px: 3, cls: 'jump' },
-    { frames: [{ rows: COIN, pal: { X: '#FFB800', W: '#FFE9A8' } }], px: 3, cls: 'coin-spin' },
-    { frames: ghostFrames('#FF9500'), px: 2 },
-    { frames: [{ rows: HEART, pal: { X: '#FF00E5' } }], px: 3 },
-    { frames: [{ rows: INVADER_A, pal: { X: '#00E5FF' } }, { rows: INVADER_B, pal: { X: '#00E5FF' } }], px: 2 }
-  ];
-
-  const track = document.getElementById('spriteTrack');
-  if (track) {
-    track.innerHTML = '';
-    for (let g = 0; g < 2; g++) {
-      const group = document.createElement('div');
-      group.className = 'marquee-group';
-      if (g === 1) group.setAttribute('aria-hidden', 'true');
-      SEQUENCE.forEach((def, i) => {
-        const slot = buildSprite(def);
-        slot.style.animationDelay = (-i * 0.07) + 's';
-        group.appendChild(slot);
-      });
-      track.appendChild(group);
-    }
+  /* Fantasma asustado (azul, cara palida) para la huida */
+  function frightenedFrames() {
+    const f1 = [
+      '...XXXXXX...',
+      '..XXXXXXXX..',
+      '.XXXXXXXXXX.',
+      'XXWWXXXXWWXX',
+      'XXWWXXXXWWXX',
+      'XXXXXXXXXXXX',
+      'XXXXXXXXXXXX',
+      'XXWXXWWXXWXX',
+      'XXXWXXXXWXXX',
+      'XXXXXXXXXXXX',
+      'XXX.XX.XX.XX',
+      'XXX.XX.XX.XX'
+    ];
+    const f2 = f1.slice();
+    f2[10] = '.XX.XX.XX.XX';
+    f2[11] = '.XX.XX.XX.XX';
+    const pal = { X: '#2B34FF', W: '#FFC9B8' };
+    return [f1, f2].map(rows => ({ rows, pal }));
   }
+
+  /* Escena superior: los fantasmas persiguen a Pac-Man, come la bola de poder,
+     se transforma y los corre. Los sprites van en los actores del HTML. */
+  const pacFrames = [
+    { rows: PAC_OPEN, pal: { X: '#FFD21A', o: '#050510' } },
+    { rows: PAC_CLOSED, pal: { X: '#FFD21A', o: '#050510' } }
+  ];
+  document.querySelectorAll('[data-sprite]').forEach(el => {
+    const kind = el.dataset.sprite;
+    let def = null;
+    if (kind === 'pac') def = { frames: pacFrames, px: 3, cls: 'pac' };
+    else if (kind === 'ghost') def = { frames: ghostFrames(el.dataset.color), px: 3 };
+    else if (kind === 'scared') def = { frames: frightenedFrames(), px: 3 };
+    if (def) el.appendChild(buildSprite(def));
+  });
+  const sceneFallback = document.querySelector('.scene-fallback');
+  if (sceneFallback) sceneFallback.remove();
 
   /* Marquesina de consolas: duplicar para loop perfecto */
   const consoleTrack = document.getElementById('consoleTrack');
