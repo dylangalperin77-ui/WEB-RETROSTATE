@@ -262,7 +262,7 @@ section{scroll-margin-top:calc(var(--nav-h) + 18px)}
 /* Izquierda: logo */
 .hero-left{text-align:center}
 .logo-stage{
-  position:relative;display:inline-block;
+  position:relative;display:inline-block;transform:translateX(9%);
   max-width:620px;width:100%;
 }
 .logo-tilt{transform-style:preserve-3d;transition:transform .25s ease-out;will-change:transform}
