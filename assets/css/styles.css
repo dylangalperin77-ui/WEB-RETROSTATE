@@ -256,74 +256,65 @@ section{scroll-margin-top:calc(var(--nav-h) + 18px)}
 .hero-menu{display:flex;flex-direction:column;gap:16px;transform:translateX(min(112px,max(0px,calc((100vw - min(1300px,94vw))/2 - 6px))))}
 .menu-card{
   --accent:var(--cyan);
-  position:relative;display:flex;align-items:center;gap:22px;
-  padding:26px 28px;overflow:hidden;isolation:isolate;
-  background:linear-gradient(100deg,rgba(10,10,31,.92),rgba(5,5,16,.78));
+  position:relative;display:flex;align-items:stretch;
+  padding:0;overflow:hidden;isolation:isolate;
+  background:linear-gradient(100deg,color-mix(in srgb,var(--accent) 15%,#0A0A1F),rgba(5,5,16,.88) 62%);
   border:2px solid color-mix(in srgb,var(--accent) 45%,transparent);
-  clip-path:polygon(20px 0,100% 0,100% calc(100% - 20px),calc(100% - 20px) 100%,0 100%,0 20px);
-  transition:transform .22s ease,border-color .22s,box-shadow .22s,padding .22s ease;
+  clip-path:polygon(28px 0,100% 0,100% calc(100% - 28px),calc(100% - 28px) 100%,0 100%,0 28px);
+  transition:transform .25s ease,border-color .22s,box-shadow .25s;
 }
+/* Barrido de luz al pasar */
 .menu-card::before{
   content:"";position:absolute;inset:0;z-index:-1;
-  background:linear-gradient(95deg,color-mix(in srgb,var(--accent) 26%,transparent),transparent 65%);
+  background:linear-gradient(95deg,color-mix(in srgb,var(--accent) 30%,transparent),transparent 65%);
   transform:translateX(-101%);transition:transform .35s ease;
 }
+/* Linea de acento superior que se completa en hover */
+.menu-card::after{
+  content:"";position:absolute;top:0;left:0;right:0;height:4px;z-index:1;
+  background:linear-gradient(90deg,var(--accent),color-mix(in srgb,var(--accent) 25%,transparent));
+  transform:scaleX(.35);transform-origin:left center;transition:transform .35s ease;
+}
 .menu-card:hover,.menu-card:focus-visible,.menu-card.is-active{
-  transform:translateX(10px) scale(1.015);
+  transform:translateX(12px) scale(1.02);
   border-color:var(--accent);
-  box-shadow:0 0 0 1px var(--accent),0 14px 40px color-mix(in srgb,var(--accent) 35%,transparent);
-  padding-top:30px;padding-bottom:30px;
+  box-shadow:0 0 0 1px var(--accent),0 18px 44px color-mix(in srgb,var(--accent) 38%,transparent);
 }
 .menu-card:hover::before,.menu-card:focus-visible::before,.menu-card.is-active::before{transform:translateX(0)}
-/* Barra de acento lateral que se enciende al pasar */
-.menu-card::after{
-  content:"";position:absolute;left:0;top:0;bottom:0;width:6px;z-index:1;
-  background:linear-gradient(180deg,var(--accent),color-mix(in srgb,var(--accent) 40%,transparent));
-  box-shadow:0 0 18px var(--accent);
-  transform:scaleY(.38);transform-origin:center;transition:transform .3s ease;
-}
-.menu-card:hover::after,.menu-card:focus-visible::after,.menu-card.is-active::after{transform:scaleY(1)}
-.menu-num{
-  font-family:var(--font-pixel);font-size:13px;color:var(--accent);flex:none;
-  writing-mode:horizontal-tb;text-shadow:0 0 10px var(--accent);
-}
+.menu-card:hover::after,.menu-card:focus-visible::after,.menu-card.is-active::after{transform:scaleX(1)}
+/* Panel de icono a todo alto: se rellena de acento en hover */
 .menu-icon{
-  flex:none;width:58px;height:58px;display:grid;place-items:center;color:var(--accent);
-  border:2px solid color-mix(in srgb,var(--accent) 55%,transparent);
-  background:color-mix(in srgb,var(--accent) 14%,transparent);
-  clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px);
-  transition:transform .22s,box-shadow .22s;
+  flex:none;width:104px;display:grid;place-items:center;color:var(--accent);position:relative;
+  background:linear-gradient(165deg,color-mix(in srgb,var(--accent) 28%,transparent),color-mix(in srgb,var(--accent) 6%,transparent));
+  border-right:2px solid color-mix(in srgb,var(--accent) 45%,transparent);
+  transition:background .25s,color .25s;
 }
-.menu-icon svg{width:36px;height:36px}
-.menu-card:hover .menu-icon,.menu-card:focus-visible .menu-icon,.menu-card.is-active .menu-icon{transform:rotate(-6deg) scale(1.12);box-shadow:0 0 18px var(--accent)}
-.menu-body{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}
+.menu-icon svg{width:52px;height:52px;transition:transform .25s ease}
+.menu-card:hover .menu-icon,.menu-card:focus-visible .menu-icon,.menu-card.is-active .menu-icon{background:var(--accent);color:#050510}
+.menu-card:hover .menu-icon svg,.menu-card:focus-visible .menu-icon svg,.menu-card.is-active .menu-icon svg{transform:scale(1.14) rotate(-4deg)}
+.menu-body{flex:1;min-width:0;display:flex;flex-direction:column;gap:5px;padding:22px 26px 20px 24px}
+.menu-tag{
+  font-family:var(--font-pixel);font-size:8px;letter-spacing:.5px;color:var(--accent);align-self:flex-start;
+  border:1px solid color-mix(in srgb,var(--accent) 55%,transparent);
+  background:color-mix(in srgb,var(--accent) 12%,transparent);
+  padding:6px 8px 5px;
+  clip-path:polygon(5px 0,100% 0,100% calc(100% - 5px),calc(100% - 5px) 100%,0 100%,0 5px);
+}
 .menu-title{
   font-family:var(--font-title);font-weight:900;letter-spacing:.04em;line-height:1;
-  font-size:clamp(30px,4.2vw,42px);color:#fff;
+  font-size:clamp(32px,4.6vw,46px);color:#fff;
 }
 .menu-desc{color:var(--text-dim);font-size:18px;font-weight:600;line-height:1.35}
-.menu-bar{display:block;width:38px;height:4px;margin-top:6px;background:linear-gradient(90deg,var(--accent),transparent);transition:width .35s ease}
-.menu-card:hover .menu-bar,.menu-card:focus-visible .menu-bar,.menu-card.is-active .menu-bar{width:118px}
-.menu-key{
-  font-family:var(--font-pixel);font-size:10px;line-height:1;color:var(--accent);flex:none;
-  border:2px solid color-mix(in srgb,var(--accent) 55%,transparent);
-  background:rgba(5,5,16,.65);padding:9px 10px 8px;
-  clip-path:polygon(6px 0,100% 0,100% calc(100% - 6px),calc(100% - 6px) 100%,0 100%,0 6px);
-  transition:background .2s,color .2s,box-shadow .2s;
-}
-.menu-card:hover .menu-key,.menu-card:focus-visible .menu-key,.menu-card.is-active .menu-key{background:var(--accent);color:#050510;box-shadow:0 0 16px color-mix(in srgb,var(--accent) 65%,transparent)}
-@media (max-width:1500px){ .menu-key{display:none} }
-.menu-cta{
-  font-family:var(--font-pixel);font-size:8px;color:var(--accent);letter-spacing:.5px;margin-top:6px;
-  opacity:0;transform:translateY(4px);transition:opacity .2s,transform .2s;
-}
-.menu-card:hover .menu-cta,.menu-card:focus-visible .menu-cta,.menu-card.is-active .menu-cta{opacity:1;transform:none}
+.menu-foot{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:12px}
+.menu-cta{font-family:var(--font-pixel);font-size:9px;color:var(--accent);letter-spacing:.5px}
 .menu-arrow{
-  font-family:var(--font-pixel);font-size:30px;color:var(--accent);flex:none;
-  opacity:0;transform:translateX(-12px);transition:opacity .18s,transform .18s;text-shadow:0 0 14px var(--accent);
+  font-family:var(--font-pixel);font-size:15px;line-height:1;color:var(--accent);flex:none;
+  border:2px solid color-mix(in srgb,var(--accent) 60%,transparent);
+  padding:10px 11px 9px;
+  clip-path:polygon(6px 0,100% 0,100% calc(100% - 6px),calc(100% - 6px) 100%,0 100%,0 6px);
+  transition:background .2s,color .2s,transform .2s;
 }
-.menu-card:hover .menu-arrow,.menu-card:focus-visible .menu-arrow,.menu-card.is-active .menu-arrow{opacity:1;transform:none;animation:arrowNudge .5s steps(2) infinite alternate}
-@keyframes arrowNudge{to{transform:translateX(6px)}}
+.menu-card:hover .menu-arrow,.menu-card:focus-visible .menu-arrow,.menu-card.is-active .menu-arrow{background:var(--accent);color:#050510;transform:translateX(5px)}
 .accent-cyan{--accent:var(--cyan)}
 .accent-violet{--accent:var(--violet-lt)}
 .accent-fuchsia{--accent:var(--fuchsia)}
@@ -566,12 +557,12 @@ body.rainbow .hero-logo{animation:hueSpin 3.5s linear infinite,logoFloat 4.2s ea
 @media (max-width:560px){
   body{font-size:17.5px}
   .section{padding:62px 0}
-  .menu-card{gap:14px;padding:18px 16px}
-  .menu-card:hover,.menu-card:focus-visible,.menu-card.is-active{transform:translateX(5px) scale(1.01);padding-top:22px;padding-bottom:22px}
-  .menu-icon{width:48px;height:48px}.menu-icon svg{width:30px;height:30px}
-  .menu-num{font-size:10px}
+  .menu-card:hover,.menu-card:focus-visible,.menu-card.is-active{transform:translateX(5px) scale(1.01)}
+  .menu-icon{width:76px}.menu-icon svg{width:40px;height:40px}
+  .menu-body{padding:18px 18px 16px 16px}
+  .menu-tag{font-size:7px}
   .menu-desc{font-size:16px}
-  .menu-key{display:none}
+  .menu-foot{margin-top:10px}
   .badges-grid{grid-template-columns:1fr}
   .brand-text{font-size:17px}
   .brand-logo{height:44px}
