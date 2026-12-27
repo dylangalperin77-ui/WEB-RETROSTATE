@@ -317,37 +317,20 @@
     });
   }
 
-  /* ───────────────── CURSOR CROSSHAIR GAMER ───────────────── */
+  /* ───────────────── CURSOR MINIMALISTA ───────────────── */
   const cursor = document.getElementById('cursor');
   if (cursor && finePointer) {
     document.body.classList.add('has-cursor');
     let mx = innerWidth / 2, my = innerHeight / 2, cx = mx, cy = my;
-    let rot = 0, targetRot = 0, pulse = 0;
     window.addEventListener('mousemove', (e) => { mx = e.clientX; my = e.clientY; }, { passive: true });
     (function loopCursor() {
       cx += (mx - cx) * 0.22; cy += (my - cy) * 0.22;      // lerp suave
-      rot += (targetRot - rot) * 0.18;                      // rotacion suave
-      pulse *= 0.86;                                        // decae el pulso
-      const halfW = cursor.offsetWidth / 2, halfH = cursor.offsetHeight / 2;
-      cursor.style.transform = 'translate(' + (cx - halfW) + 'px,' + (cy - halfH) + 'px)' +
-        ' rotate(' + rot + 'deg) scale(' + (1 + pulse * 0.3) + ')';
+      cursor.style.transform = 'translate(' + (cx - cursor.offsetWidth / 2) + 'px,' + (cy - cursor.offsetHeight / 2) + 'px)';
       requestAnimationFrame(loopCursor);
     })();
     document.addEventListener('mouseover', (e) => {
-      const target = e.target.closest('a,button,.menu-card,.service-card');
-      const hovering = !!target;
-      cursor.classList.toggle('is-hover', hovering);        // se expande (CSS)
-      targetRot = hovering ? 45 : 0;                        // y rota
-      if (hovering) {
-        // color segun el acento del elemento (celeste / violeta / fuxia / amarillo)
-        let accent = getComputedStyle(target).getPropertyValue('--accent').trim();
-        if (!accent && target.classList.contains('btn-yellow')) accent = '#FFB800';
-        cursor.style.setProperty('--cursor-color', accent || '#00E5FF');
-      } else {
-        cursor.style.setProperty('--cursor-color', '#00E5FF');
-      }
+      cursor.classList.toggle('is-hover', !!e.target.closest('a,button,.menu-card,.service-card'));
     });
-    document.addEventListener('mousedown', () => { pulse = 1; });  // pulso al clic
   }
 
   /* ───────────────── PARTÍCULAS DEL HERO ───────────────── */
