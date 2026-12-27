@@ -268,31 +268,21 @@ section{scroll-margin-top:calc(var(--nav-h) + 18px)}
     radial-gradient(circle at 30% 60%,rgba(0,229,255,.20),transparent 60%),
     radial-gradient(circle at 75% 30%,rgba(123,0,255,.22),transparent 60%);
 }
-.dev-stage{position:relative;z-index:1;aspect-ratio:560/440}
+.dev-stage{position:relative;z-index:1;aspect-ratio:560/340}
+.dev-stage::before{
+  content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
+  background:radial-gradient(ellipse 78% 64% at 50% 68%,rgba(0,140,255,.16),rgba(123,0,255,.10) 55%,transparent 72%);
+}
 .dev-stage::after{
   content:"";position:absolute;left:3%;right:3%;bottom:0;height:15%;z-index:0;pointer-events:none;
   background:radial-gradient(ellipse 95% 100% at 50% 100%,rgba(0,0,0,.5),transparent 68%);
 }
 .dev{position:absolute;width:auto;height:auto;filter:drop-shadow(0 16px 22px rgba(0,0,0,.55))}
-.dev-ps5{height:82%;left:2%;bottom:15%;z-index:1}
-.dev-xbox{height:68%;right:15%;bottom:20%;z-index:1}
-.dev-genesis{width:41%;left:1%;bottom:1%;z-index:2}
-.dev-wii{height:37%;right:2%;bottom:1%;z-index:3}
-.dev-switch{width:47%;left:31%;bottom:1%;z-index:3}
-.status-card{
-  position:absolute;z-index:2;top:2%;right:0;width:238px;padding:16px 18px;border-radius:14px;
-  background:rgba(9,12,30,.82);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
-  border:1px solid rgba(255,255,255,.13);box-shadow:0 22px 48px rgba(0,0,0,.55);
-}
-.status-card h3{font-family:var(--font-sub);font-weight:700;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:#fff;margin-bottom:10px}
-.status-card ul{display:flex;flex-direction:column;gap:7px}
-.status-card li{display:flex;align-items:center;gap:9px;font-size:14.5px;font-weight:600;color:#C7D3EA;line-height:1.35}
-.status-card .dot{flex:none;width:7px;height:7px;border-radius:50%}
-.dot-cyan{background:var(--cyan);box-shadow:0 0 8px var(--cyan)}
-.dot-dim{background:#8FA3C8}
-.dot-pink{background:#FF4FA3;box-shadow:0 0 8px #FF4FA3}
-.status-ok{color:#2EE6A8 !important;font-weight:700}
-.status-ok svg{width:15px;height:15px;flex:none}
+.dev-ps5{width:17.5%;left:1.5%;bottom:6%}
+.dev-xbox{width:21%;left:64.6%;bottom:6%}
+.dev-genesis{width:19%;left:20.9%;bottom:6%}
+.dev-wii{width:11%;left:87.5%;bottom:6%}
+.dev-switch{width:21%;left:41.8%;bottom:6%}
 .hero-cards{
   position:relative;z-index:2;width:min(1300px,94%);margin:46px auto 0;
   display:grid;grid-template-columns:repeat(3,1fr);gap:20px;
@@ -540,7 +530,6 @@ body.rainbow .btn-yellow,body.rainbow .menu-card,body.rainbow .console-strip{ani
   .btn-nav{margin:10px 0 2px;width:100%}
 }
 @media (max-width:640px){
-  .status-card{position:relative;top:auto;right:auto;width:auto;margin-top:16px}
   .hero-actions .btn{flex:1 1 220px}
   .hero-checks{font-size:14.5px;gap:6px 10px}
   .hero-title{font-size:clamp(30px,9vw,40px)}
