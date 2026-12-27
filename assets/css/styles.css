@@ -331,13 +331,16 @@ section{scroll-margin-top:calc(var(--nav-h) + 18px)}
 @keyframes glitchB{0%{transform:translate(-3px,2px);clip-path:inset(60% 0 8% 0)}50%{transform:translate(4px,-1px);clip-path:inset(15% 0 70% 0)}100%{transform:translate(-2px,-2px);clip-path:inset(75% 0 5% 0)}}
 
 /* ═════════ MARQUESINA DIAGONAL DE CONSOLAS ═════════ */
-.console-marquee{position:relative;padding:34px 0 20px;overflow:hidden}
+.console-marquee{position:relative;padding:46px 0 38px;overflow-x:clip}
 .console-strip{
   transform:rotate(-2deg) scale(1.04);
   background:var(--grad);
   box-shadow:0 0 34px rgba(123,0,255,.5),0 10px 30px rgba(0,0,0,.6);
   border-top:2px solid rgba(255,255,255,.35);border-bottom:2px solid rgba(255,255,255,.2);
   overflow:hidden;padding:14px 0;
+  --mq-fade:min(150px,18vw);
+  -webkit-mask-image:linear-gradient(90deg,transparent 1.92%,#000 calc(1.92% + var(--mq-fade)),#000 calc(98.08% - var(--mq-fade)),transparent 98.08%);
+  mask-image:linear-gradient(90deg,transparent 1.92%,#000 calc(1.92% + var(--mq-fade)),#000 calc(98.08% - var(--mq-fade)),transparent 98.08%);
 }
 .console-track{
   display:flex;align-items:center;gap:26px;width:max-content;white-space:nowrap;
