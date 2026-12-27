@@ -132,6 +132,129 @@
   const sceneFallback = document.querySelector('.scene-fallback');
   if (sceneFallback) sceneFallback.remove();
 
+  /* Coreografia de la escena con Web Animations: no la frena ni el hover
+     ni el "movimiento reducido" del sistema -> se mueve siempre (loop 11s) */
+  if (document.querySelector('.scene-actor') && Element.prototype.animate) {
+    const OPTS = { duration: 11000, iterations: Infinity, easing: 'linear' };
+    const play = (el, frames) => { if (el) el.animate(frames, OPTS); };
+    const offOf = el => { const v = parseFloat(getComputedStyle(el).getPropertyValue('--off')); return isNaN(v) ? 0 : v; };
+    const chaseFrames = off => ([
+      { offset: 0, transform: `translateX(${-80 - off}px)` },
+      { offset: .36, transform: `translateX(calc(58vw - ${30 + off}px))` },
+      { offset: .43, transform: `translateX(calc(58vw - ${30 + off}px))` }
+    ]);
+    /* Pac-Man: persecucion -> transformacion -> caza de vuelta */
+    play(document.querySelector('.actor-pac'), [
+      { offset: 0, transform: 'translateX(-80px)' },
+      { offset: .36, transform: 'translateX(calc(58vw - 30px))' },
+      { offset: .43, transform: 'translateX(calc(58vw - 30px))' },
+      { offset: .46, transform: 'translateX(calc(58vw - 30px))' },
+      { offset: .62, transform: 'translateX(20vw)' },
+      { offset: .76, transform: 'translateX(1vw)' },
+      { offset: .86, transform: 'translateX(-80px)' },
+      { offset: 1, transform: 'translateX(-80px)' }
+    ]);
+    play(document.querySelector('.pac-boost'), [
+      { offset: 0, transform: 'scale(1)', filter: 'drop-shadow(0 0 0 rgba(255,210,26,0))' },
+      { offset: .36, transform: 'scale(1)', filter: 'drop-shadow(0 0 0 rgba(255,210,26,0))' },
+      { offset: .40, transform: 'scale(1.45)', filter: 'drop-shadow(0 0 14px rgba(255,210,26,.95)) drop-shadow(0 0 5px rgba(255,255,255,.9))' },
+      { offset: .46, transform: 'scale(1.3)', filter: 'drop-shadow(0 0 12px rgba(255,210,26,.9)) drop-shadow(0 0 4px rgba(255,255,255,.7))' },
+      { offset: .86, transform: 'scale(1.3)', filter: 'drop-shadow(0 0 12px rgba(255,210,26,.9)) drop-shadow(0 0 4px rgba(255,255,255,.7))' },
+      { offset: .92, transform: 'scale(1)', filter: 'drop-shadow(0 0 0 rgba(255,210,26,0))' },
+      { offset: 1, transform: 'scale(1)', filter: 'drop-shadow(0 0 0 rgba(255,210,26,0))' }
+    ]);
+    play(document.querySelector('.pac-flip'), [
+      { offset: 0, transform: 'scaleX(1)' },
+      { offset: .38, transform: 'scaleX(1)' },
+      { offset: .41, transform: 'scaleX(-1)' },
+      { offset: .86, transform: 'scaleX(-1)' },
+      { offset: .92, transform: 'scaleX(1)' },
+      { offset: 1, transform: 'scaleX(1)' }
+    ]);
+    /* Fantasmas que huyen (rojo, rosa, celeste) */
+    [['.actor-g-red', 'calc(1vw - 10px)', .72],
+     ['.actor-g-pink', '5vw', .76],
+     ['.actor-g-cyan', '9vw', .80]].forEach(pair => {
+      const el = document.querySelector(pair[0]);
+      if (!el) return;
+      const off = offOf(el);
+      play(el, [
+        ...chaseFrames(off),
+        { offset: .62, transform: `translateX(${pair[1]})` },
+        { offset: pair[2], transform: 'translateX(-90px)' },
+        { offset: 1, transform: `translateX(${-80 - off}px)` }
+      ]);
+    });
+    /* Naranja: cazado a los 62% del loop (puff y desaparece) */
+    const orange = document.querySelector('.actor-g-orange');
+    if (orange) {
+      const off = offOf(orange);
+      play(orange, [
+        { offset: 0, transform: `translateX(${-80 - off}px)`, opacity: 1 },
+        { offset: .36, transform: `translateX(calc(58vw - ${30 + off}px))`, opacity: 1 },
+        { offset: .43, transform: `translateX(calc(58vw - ${30 + off}px))`, opacity: 1 },
+        { offset: .62, transform: 'translateX(calc(20vw - 40px))', opacity: 1 },
+        { offset: .66, transform: 'translateX(calc(18vw - 40px))', opacity: 0 },
+        { offset: 1, transform: `translateX(${-80 - off}px)`, opacity: 0 }
+      ]);
+      play(orange.querySelector('.ghost-caught'), [
+        { offset: 0, transform: 'scale(1)' },
+        { offset: .61, transform: 'scale(1)' },
+        { offset: .635, transform: 'scale(1.55)' },
+        { offset: .66, transform: 'scale(.3)' },
+        { offset: 1, transform: 'scale(.3)' }
+      ]);
+    }
+    /* Cara normal <-> asustada + parpadeo de aviso antes de recuperarse */
+    document.querySelectorAll('.g-normal').forEach(el => play(el, [
+      { offset: 0, opacity: 1 }, { offset: .42, opacity: 1 },
+      { offset: .46, opacity: 0 }, { offset: .88, opacity: 0 },
+      { offset: .93, opacity: 1 }, { offset: 1, opacity: 1 }
+    ]));
+    document.querySelectorAll('.g-scared').forEach(el => play(el, [
+      { offset: 0, opacity: 0 }, { offset: .42, opacity: 0 },
+      { offset: .46, opacity: 1 }, { offset: .88, opacity: 1 },
+      { offset: .93, opacity: 0 }, { offset: 1, opacity: 0 }
+    ]));
+    document.querySelectorAll('.g-flash').forEach(el => play(el, [
+      { offset: 0, filter: 'brightness(1)' },
+      { offset: .70, filter: 'brightness(1)' },
+      { offset: .74, filter: 'brightness(2.1) saturate(.35)' },
+      { offset: .78, filter: 'brightness(1)' },
+      { offset: .82, filter: 'brightness(2.1) saturate(.35)' },
+      { offset: .86, filter: 'brightness(1)' },
+      { offset: 1, filter: 'brightness(1)' }
+    ]));
+    /* Bola de poder, anillo de expansion y destello de transformacion */
+    play(document.querySelector('.power-pellet'), [
+      { offset: 0, transform: 'scale(1)', opacity: 1 },
+      { offset: .09, transform: 'scale(1.18)', opacity: 1 },
+      { offset: .18, transform: 'scale(1)', opacity: 1 },
+      { offset: .27, transform: 'scale(1.18)', opacity: 1 },
+      { offset: .36, transform: 'scale(1.15)', opacity: 1 },
+      { offset: .39, transform: 'scale(1.7)', opacity: 1 },
+      { offset: .42, transform: 'scale(0)', opacity: 0 },
+      { offset: .88, transform: 'scale(0)', opacity: 0 },
+      { offset: .93, transform: 'scale(1.3)', opacity: 1 },
+      { offset: .97, transform: 'scale(1)', opacity: 1 },
+      { offset: 1, transform: 'scale(1)', opacity: 1 }
+    ]);
+    play(document.querySelector('.pellet-ring'), [
+      { offset: 0, transform: 'scale(.4)', opacity: 0 },
+      { offset: .37, transform: 'scale(.4)', opacity: 0 },
+      { offset: .40, transform: 'scale(.75)', opacity: .9 },
+      { offset: .49, transform: 'scale(2.2)', opacity: 0 },
+      { offset: 1, transform: 'scale(.4)', opacity: 0 }
+    ]);
+    play(document.querySelector('.transform-flash'), [
+      { offset: 0, opacity: 0 },
+      { offset: .37, opacity: 0 },
+      { offset: .40, opacity: .85 },
+      { offset: .48, opacity: 0 },
+      { offset: 1, opacity: 0 }
+    ]);
+  }
+
   /* Marquesina de consolas: duplicar para loop perfecto */
   const consoleTrack = document.getElementById('consoleTrack');
   if (consoleTrack && !consoleTrack.dataset.dup) {
