@@ -269,11 +269,16 @@ section{scroll-margin-top:calc(var(--nav-h) + 18px)}
     radial-gradient(circle at 75% 30%,rgba(123,0,255,.22),transparent 60%);
 }
 .dev-stage{position:relative;z-index:1;aspect-ratio:560/440}
+.dev-stage::after{
+  content:"";position:absolute;left:3%;right:3%;bottom:0;height:15%;z-index:0;pointer-events:none;
+  background:radial-gradient(ellipse 95% 100% at 50% 100%,rgba(0,0,0,.5),transparent 68%);
+}
 .dev{position:absolute;width:auto;height:auto;filter:drop-shadow(0 16px 22px rgba(0,0,0,.55))}
-.dev-ps2{height:78%;left:2%;bottom:13%;z-index:1}
-.dev-xbox{height:72%;right:2%;bottom:16%;z-index:1}
-.dev-wii{height:38%;right:3%;bottom:1%;z-index:2}
-.dev-switch{width:54%;left:8%;bottom:1%;z-index:3}
+.dev-ps5{height:82%;left:2%;bottom:15%;z-index:1}
+.dev-xbox{height:68%;right:15%;bottom:20%;z-index:1}
+.dev-genesis{width:41%;left:1%;bottom:1%;z-index:2}
+.dev-wii{height:37%;right:2%;bottom:1%;z-index:3}
+.dev-switch{width:47%;left:31%;bottom:1%;z-index:3}
 .status-card{
   position:absolute;z-index:2;top:2%;right:0;width:238px;padding:16px 18px;border-radius:14px;
   background:rgba(9,12,30,.82);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
