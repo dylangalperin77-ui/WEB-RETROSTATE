@@ -242,33 +242,8 @@
     window.addEventListener('resize', setHalf);
   }
 
-  /* ───────────────── SPLASH INSERT COIN ───────────────── */
-  const splash = document.getElementById('splash');
-  let splashDone = false;
-  function dismissSplash() {
-    if (splashDone) return;
-    splashDone = true;
-    document.body.style.overflow = '';
-    if (splash) {
-      splash.classList.add('is-hidden');
-      setTimeout(() => { splash.style.display = 'none'; }, 650);
-    }
-    playIntro();
-    const target = document.querySelector('.menu-card');
-    if (target) target.focus({ preventScroll: true });
-  }
-  if (splash) {
-    document.body.style.overflow = 'hidden';
-    splash.addEventListener('click', dismissSplash);
-    document.getElementById('splash-btn')?.addEventListener('click', (e) => { e.stopPropagation(); dismissSplash(); });
-    document.addEventListener('keydown', function esc(e) {
-      if (!splashDone && (e.key === 'Escape' || e.key === 'Enter')) { dismissSplash(); }
-    });
-    /* Red de seguridad: auto-cierre a los 18 s */
-    setTimeout(dismissSplash, 18000);
-  } else {
-    playIntro();
-  }
+  /* Sin pantalla inicial: la intro corre al cargar */
+  playIntro();
 
   /* ───────────────── NAVBAR ───────────────── */
   const navbar = document.getElementById('navbar');
@@ -388,8 +363,8 @@
       gsap.from('.hero-left', { y: 34, opacity: 0, scale: .96, duration: .8, ease: 'power3.out', clearProps: 'all' });
     if (document.querySelector('.menu-card'))
       gsap.from('.menu-card', { x: 70, opacity: 0, duration: .7, stagger: .13, delay: .15, ease: 'power3.out', clearProps: 'transform,opacity' });
-    if (document.querySelector('.hero-menu-label'))
-      gsap.from('.hero-menu-label, .hero-menu-foot', { opacity: 0, duration: .6, delay: .3, clearProps: 'opacity' });
+    if (document.querySelector('.hero-menu-foot'))
+      gsap.from('.hero-menu-foot', { opacity: 0, duration: .6, delay: .3, clearProps: 'opacity' });
   }
   if (window.gsap && window.ScrollTrigger && !reducedMotion) {
     gsap.registerPlugin(ScrollTrigger);
@@ -409,6 +384,7 @@
       card.addEventListener('mouseenter', () => setActive(i));
       card.addEventListener('focus', () => setActive(i));
     });
+    setActive(0);
     const activeIdx = () => {
       const a = menuCards.findIndex(c => c.classList.contains('is-active'));
       return a < 0 ? 0 : a;
@@ -419,7 +395,6 @@
       menuCards[t2].focus({ preventScroll: true });
     };
     document.addEventListener('keydown', (e) => {
-      if (document.body.style.overflow === 'hidden') return; // splash abierto
       if (e.key === 'ArrowDown' || e.key === 'ArrowRight') { e.preventDefault(); focusIdx(activeIdx() + 1); }
       else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') { e.preventDefault(); focusIdx(activeIdx() - 1); }
       else if (e.key >= '1' && e.key <= '3') { focusIdx(Number(e.key) - 1); }

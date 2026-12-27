@@ -93,37 +93,6 @@ section{scroll-margin-top:calc(var(--nav-h) + 18px)}
 }
 @keyframes blinkHard{50%{opacity:0}}
 
-/* ───────── Splash INSERT COIN ───────── */
-#splash{
-  position:fixed;inset:0;z-index:10000;display:grid;place-items:center;text-align:center;
-  background:
-    radial-gradient(700px 400px at 50% 20%,rgba(123,0,255,.35),transparent 65%),
-    radial-gradient(600px 400px at 80% 90%,rgba(255,0,229,.18),transparent 60%),
-    #03030a;
-  transition:opacity .55s ease,visibility .55s;
-}
-#splash.is-hidden{opacity:0;visibility:hidden;pointer-events:none}
-#splash.is-hidden .splash-inner{transform:scale(.92);filter:blur(4px)}
-.splash-inner{transition:transform .55s ease,filter .55s;padding:24px;max-width:560px}
-.splash-logo{width:230px;margin:0 auto 10px;filter:drop-shadow(0 0 22px rgba(255,184,0,.55))}
-.splash-title{
-  font-family:var(--font-pixel);font-size:clamp(22px,6vw,38px);letter-spacing:2px;color:var(--yellow);
-  text-shadow:4px 4px 0 var(--fuchsia),-2px -2px 0 var(--cyan),0 0 26px rgba(255,184,0,.6);
-  animation:blinkHard 1s steps(1) infinite;margin:14px 0 16px;
-}
-.splash-sub{font-family:var(--font-pixel);font-size:9px;color:var(--cyan);letter-spacing:1px;margin-bottom:30px;line-height:1.9}
-.splash-btn{font-size:17px;padding:18px 34px}
-.splash-hint{color:var(--text-dim);margin-top:20px;font-size:16px}
-.splash-konami{margin-top:26px;font-family:var(--font-pixel);font-size:9px;color:#5f7db3}
-.splash-konami span{color:#3d4f73}
-.coin-pixel{
-  display:block;width:18px;height:24px;margin:0 auto;
-  background:var(--yellow);
-  box-shadow:0 -6px 0 -3px var(--yellow),0 6px 0 -3px var(--yellow),-6px 0 0 -3px var(--yellow),6px 0 0 -3px var(--yellow);
-  animation:coinBounce .8s steps(2) infinite alternate;
-}
-@keyframes coinBounce{from{transform:translateY(0) scaleX(1)}to{transform:translateY(-8px) scaleX(.25)}}
-
 /* ───────── Botones ───────── */
 .btn{
   display:inline-flex;align-items:center;gap:10px;justify-content:center;
@@ -280,10 +249,7 @@ section{scroll-margin-top:calc(var(--nav-h) + 18px)}
 .hero-wordmark{width:min(560px,97%);margin-top:clamp(10px,2vw,24px)}
 
 /* Derecha: menú gigante */
-.hero-menu{display:flex;flex-direction:column;gap:16px;transform:translateX(clamp(0px,calc((100vw - 1300px)/2 - 70px),175px))}
-.hero-menu-label{
-  font-family:var(--font-pixel);font-size:10px;color:var(--yellow);letter-spacing:1px;margin-bottom:2px;
-}
+.hero-menu{display:flex;flex-direction:column;gap:16px}
 .menu-card{
   --accent:var(--cyan);
   position:relative;display:flex;align-items:center;gap:20px;
@@ -581,7 +547,6 @@ body.rainbow .hero-logo{animation:hueSpin 3.5s linear infinite,logoFloat 4.2s ea
 @media (max-width:920px){
   .hero-left{text-align:center}
   .logo-stage{margin-left:auto;transform:none}
-  .hero-menu{transform:none}
   .hero-emblem{width:min(330px,84%)}
   .hero-wordmark{width:min(520px,94%);margin-top:12px}
 }
