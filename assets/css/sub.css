@@ -1,6 +1,6 @@
 /* Subpáginas Retro State (reutiliza variables de styles.css) */
 .sub-hero{position:relative;overflow:hidden;padding:64px 0 54px;text-align:center;
-  background:radial-gradient(800px 420px at 50% 0%,color-mix(in srgb,var(--accent,#00E5FF) 22%,transparent),transparent 65%),linear-gradient(180deg,#050510,#0a0a20)}
+  background:radial-gradient(800px 420px at 50% 0%,color-mix(in srgb,var(--accent,#00E5FF) 22%,transparent),transparent 65%)}
 .sub-hero .pixel-label{color:var(--accent)}
 .sub-title{font-family:var(--font-title);font-weight:900;font-size:clamp(36px,6vw,62px);line-height:1.08;text-transform:uppercase}
 .sub-lead{color:var(--text-dim);font-weight:600;font-size:20px;max-width:680px;margin:16px auto 30px}
