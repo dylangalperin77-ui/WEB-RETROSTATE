@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Compramos tu Consola — RETRO STATE</title>
+  <meta name="description" content="Compramos tu consola o PC: tasación gratuita, pago rápido y sin vueltas. También equipos con fallas. RETRO STATE.">
+  <meta name="theme-color" content="#050510">
+  <link rel="icon" href="../assets/logo-retro-state.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Audiowide&family=Orbitron:wght@500;700;800;900&family=Press+Start+2P&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/styles.css">
+  <link rel="stylesheet" href="../assets/css/sub.css">
+  <style>:root{--accent:#B266FF}</style>
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+  <div id="cursor" aria-hidden="true"><span class="cursor-dot"></span></div>
+  <div class="top-marquee" aria-hidden="true"><div class="marquee-track" id="spriteTrack"></div></div>
+
+  <header class="navbar">
+    <div class="navbar-inner">
+      <a href="../" class="brand" aria-label="Retro State — Inicio">
+        <img src="../assets/logo-retro-state.png" alt="Logo Retro State" class="brand-logo" width="120" height="106">
+        <span class="brand-text">RETRO<span>STATE</span></span>
+      </a>
+      <button type="button" class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navMenu" aria-label="Abrir menú"><span></span><span></span><span></span></button>
+      <nav class="nav-menu" id="navMenu" aria-label="Principal">
+        <a href="../" class="nav-link">INICIO</a>
+        <a href="../reparacion/" class="nav-link">REPARACIÓN</a>
+        <a href="../venta/" class="nav-link">VENTA</a>
+        <a class="btn btn-yellow btn-nav magnetic" target="_blank" rel="noopener" href="https://wa.me/5491100000000?text=Hola!%20Quiero%20vender%20mi%20consola.">TASAR POR WHATSAPP</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido">
+    <section class="sub-hero">
+      <div class="container">
+        <p class="pixel-label">// MISIÓN 02 — COMPRA</p>
+        <h1 class="sub-title">Compramos<br><span class="grad-text">tu consola</span></h1>
+        <p class="sub-lead">Tasación gratuita, pago rápido y sin vueltas. Consolas, PC gamer y notebook — andando o con fallas.</p>
+        <div class="sub-actions">
+          <a class="btn btn-yellow magnetic" target="_blank" rel="noopener" href="https://wa.me/5491100000000?text=Hola!%20Quiero%20vender%20mi%20consola%3A%20">QUIERO VENDER LA MÍA</a>
+          <a class="btn btn-ghost magnetic" href="../#servicios">VER SERVICIOS</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="sub-section">
+      <div class="container">
+        <h2 class="sub-h2">Así de simple</h2>
+        <div class="steps-grid">
+          <article class="step-card"><span class="step-num">PASO 1</span><h3>Escribinos</h3><p>Mandanos marca, modelo y estado por WhatsApp. Respondemos rápido.</p></article>
+          <article class="step-card"><span class="step-num">PASO 2</span><h3>Tasación gratis</h3><p>Te pasamos una oferta clara, sin compromiso y sin vueltas.</p></article>
+          <article class="step-card"><span class="step-num">PASO 3</span><h3>Cobrás en el acto</h3><p>Coordinamos la entrega y el pago es inmediato y seguro.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="sub-section" style="padding-top:0">
+      <div class="container">
+        <h2 class="sub-h2">Qué compramos</h2>
+        <ul class="chip-cloud">
+          <li>PlayStation 5 / 4 / 3</li><li>Xbox Series X|S / One / 360</li><li>Nintendo Switch / Wii U</li>
+          <li>Consolas retro</li><li>PC gamer</li><li>Notebook</li><li>Controles y accesorios</li>
+          <li>Equipos con fallas</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="sub-cta">
+      <div class="container">
+        <p class="pixel-label" style="color:var(--accent)">▶ PLAYER 1 — LISTO?</p>
+        <h2 class="cta-title" style="font-size:clamp(30px,5vw,52px)">¿CUÁNTO VALE LA TUYA?</h2>
+        <p>Mandanos modelo y estado. La tasación es gratis.</p>
+        <a class="btn btn-yellow btn-huge magnetic" target="_blank" rel="noopener" href="https://wa.me/5491100000000?text=Hola!%20Tengo%20una%20consola%20para%20vender%3A%20">TASAR AHORA</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-bottom" style="border:0">
+      <p>© <span id="year">2026</span> RETRO STATE — Service técnico gamer.</p>
+      <p class="footer-pixel" aria-hidden="true">INSERT COIN · PLAYER 1 READY</p>
+    </div>
+  </footer>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="../assets/js/main.js"></script>
+</body>
+</html>
