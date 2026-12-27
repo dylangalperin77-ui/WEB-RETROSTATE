@@ -401,6 +401,31 @@
     });
   }
 
+  /* ───────────────── MENÚ TIPO JUEGO (flechas + Enter) ───────────────── */
+  const menuCards = Array.from(document.querySelectorAll('.menu-card'));
+  if (menuCards.length) {
+    const setActive = (i) => menuCards.forEach((c, j) => c.classList.toggle('is-active', i === j));
+    menuCards.forEach((card, i) => {
+      card.addEventListener('mouseenter', () => setActive(i));
+      card.addEventListener('focus', () => setActive(i));
+    });
+    const activeIdx = () => {
+      const a = menuCards.findIndex(c => c.classList.contains('is-active'));
+      return a < 0 ? 0 : a;
+    };
+    const focusIdx = (i) => {
+      const t2 = ((i % menuCards.length) + menuCards.length) % menuCards.length;
+      setActive(t2);
+      menuCards[t2].focus({ preventScroll: true });
+    };
+    document.addEventListener('keydown', (e) => {
+      if (document.body.style.overflow === 'hidden') return; // splash abierto
+      if (e.key === 'ArrowDown' || e.key === 'ArrowRight') { e.preventDefault(); focusIdx(activeIdx() + 1); }
+      else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') { e.preventDefault(); focusIdx(activeIdx() - 1); }
+      else if (e.key >= '1' && e.key <= '3') { focusIdx(Number(e.key) - 1); }
+    });
+  }
+
   /* ───────────────── EASTER EGG: CÓDIGO KONAMI ───────────────── */
   const toast = document.getElementById('toast');
   let toastTimer;

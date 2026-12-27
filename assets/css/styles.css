@@ -280,7 +280,7 @@ section{scroll-margin-top:calc(var(--nav-h) + 18px)}
 .hero-wordmark{width:min(560px,97%);margin-top:clamp(10px,2vw,24px)}
 
 /* Derecha: menú gigante */
-.hero-menu{display:flex;flex-direction:column;gap:16px}
+.hero-menu{display:flex;flex-direction:column;gap:16px;transform:translateX(clamp(0px,calc((100vw - 1300px)/2 - 70px),175px))}
 .hero-menu-label{
   font-family:var(--font-pixel);font-size:10px;color:var(--yellow);letter-spacing:1px;margin-bottom:2px;
 }
@@ -298,13 +298,13 @@ section{scroll-margin-top:calc(var(--nav-h) + 18px)}
   background:linear-gradient(95deg,color-mix(in srgb,var(--accent) 26%,transparent),transparent 65%);
   transform:translateX(-101%);transition:transform .35s ease;
 }
-.menu-card:hover,.menu-card:focus-visible{
+.menu-card:hover,.menu-card:focus-visible,.menu-card.is-active{
   transform:translateX(10px) scale(1.015);
   border-color:var(--accent);
   box-shadow:0 0 0 1px var(--accent),0 14px 40px color-mix(in srgb,var(--accent) 35%,transparent);
   padding-top:30px;padding-bottom:30px;
 }
-.menu-card:hover::before,.menu-card:focus-visible::before{transform:translateX(0)}
+.menu-card:hover::before,.menu-card:focus-visible::before,.menu-card.is-active::before{transform:translateX(0)}
 .menu-num{
   font-family:var(--font-pixel);font-size:13px;color:var(--accent);flex:none;
   writing-mode:horizontal-tb;text-shadow:0 0 10px var(--accent);
@@ -316,7 +316,7 @@ section{scroll-margin-top:calc(var(--nav-h) + 18px)}
   transition:transform .22s,box-shadow .22s;
 }
 .menu-icon svg{width:36px;height:36px}
-.menu-card:hover .menu-icon{transform:rotate(-6deg) scale(1.12);box-shadow:0 0 18px var(--accent)}
+.menu-card:hover .menu-icon,.menu-card.is-active .menu-icon{transform:rotate(-6deg) scale(1.12);box-shadow:0 0 18px var(--accent)}
 .menu-body{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}
 .menu-title{
   font-family:var(--font-title);font-weight:900;letter-spacing:.04em;line-height:1;
@@ -327,18 +327,19 @@ section{scroll-margin-top:calc(var(--nav-h) + 18px)}
   font-family:var(--font-pixel);font-size:8px;color:var(--accent);letter-spacing:.5px;margin-top:6px;
   opacity:0;transform:translateY(4px);transition:opacity .2s,transform .2s;
 }
-.menu-card:hover .menu-cta,.menu-card:focus-visible .menu-cta{opacity:1;transform:none}
+.menu-card:hover .menu-cta,.menu-card:focus-visible .menu-cta,.menu-card.is-active .menu-cta{opacity:1;transform:none}
 .menu-arrow{
   font-family:var(--font-pixel);font-size:26px;color:var(--accent);flex:none;
   opacity:0;transform:translateX(-12px);transition:opacity .18s,transform .18s;text-shadow:0 0 14px var(--accent);
 }
-.menu-card:hover .menu-arrow,.menu-card:focus-visible .menu-arrow{opacity:1;transform:none;animation:arrowNudge .5s steps(2) infinite alternate}
+.menu-card:hover .menu-arrow,.menu-card:focus-visible .menu-arrow,.menu-card.is-active .menu-arrow{opacity:1;transform:none;animation:arrowNudge .5s steps(2) infinite alternate}
 @keyframes arrowNudge{to{transform:translateX(6px)}}
 .accent-cyan{--accent:var(--cyan)}
 .accent-violet{--accent:var(--violet-lt)}
 .accent-fuchsia{--accent:var(--fuchsia)}
 .accent-yellow{--accent:var(--yellow)}
 .hero-menu-foot{display:flex;align-items:center;gap:10px;color:var(--text-dim);font-weight:600;font-size:16px;padding-left:4px}
+.menu-keys-hint{font-family:var(--font-pixel);font-size:8px;color:#5f7db3;letter-spacing:.5px;line-height:1.9;margin-top:2px}
 .heart-pixel{
   width:12px;height:12px;background:#FF2B4A;flex:none;
   box-shadow:-6px -3px 0 -2px #FF2B4A,6px -3px 0 -2px #FF2B4A,0 6px 0 -2px #FF2B4A,-3px 3px 0 -1px #FF2B4A,3px 3px 0 -1px #FF2B4A,0 9px 0 -3px #FF2B4A;
@@ -580,6 +581,7 @@ body.rainbow .hero-logo{animation:hueSpin 3.5s linear infinite,logoFloat 4.2s ea
 @media (max-width:920px){
   .hero-left{text-align:center}
   .logo-stage{margin-left:auto;transform:none}
+  .hero-menu{transform:none}
   .hero-emblem{width:min(330px,84%)}
   .hero-wordmark{width:min(520px,94%);margin-top:12px}
 }
@@ -587,7 +589,7 @@ body.rainbow .hero-logo{animation:hueSpin 3.5s linear infinite,logoFloat 4.2s ea
   body{font-size:17.5px}
   .section{padding:62px 0}
   .menu-card{gap:14px;padding:18px 16px}
-  .menu-card:hover,.menu-card:focus-visible{transform:translateX(5px) scale(1.01);padding-top:22px;padding-bottom:22px}
+  .menu-card:hover,.menu-card:focus-visible,.menu-card.is-active{transform:translateX(5px) scale(1.01);padding-top:22px;padding-bottom:22px}
   .menu-icon{width:48px;height:48px}.menu-icon svg{width:30px;height:30px}
   .menu-num{font-size:10px}
   .menu-desc{font-size:16px}
