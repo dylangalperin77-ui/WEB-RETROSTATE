@@ -254,7 +254,7 @@
       setTimeout(() => { splash.style.display = 'none'; }, 650);
     }
     playIntro();
-    const target = document.querySelector('.btn-press-start');
+    const target = document.querySelector('.menu-card');
     if (target) target.focus({ preventScroll: true });
   }
   if (splash) {
