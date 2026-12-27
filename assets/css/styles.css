@@ -42,18 +42,24 @@ body::before{
   content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
   background:
     linear-gradient(rgba(5,5,16,.55),rgba(5,5,16,.55)),
-    linear-gradient(90deg,transparent calc(50% - 1px),rgba(255,0,229,.9) calc(50% - 1px),rgba(255,0,229,.9) calc(50% + 1px),transparent calc(50% + 1px)),
+    linear-gradient(180deg,transparent 0%,rgba(0,229,255,.85) 45%,rgba(255,255,255,.95) 50%,rgba(0,229,255,.85) 55%,transparent 100%),
+    linear-gradient(90deg,transparent calc(50% - 1px),rgba(255,255,255,.9) calc(50% - 1px),rgba(255,255,255,.9) calc(50% + 1px),transparent calc(50% + 1px)),
+    linear-gradient(90deg,transparent calc(50% - 5px),rgba(0,229,255,.38) calc(50% - 5px),rgba(0,229,255,.38) calc(50% + 5px),transparent calc(50% + 5px)),
+    linear-gradient(90deg,transparent calc(50% - 14px),rgba(123,0,255,.20) calc(50% - 14px),rgba(123,0,255,.20) calc(50% + 14px),transparent calc(50% + 14px)),
     radial-gradient(ellipse 65% 45% at 50% 62%,rgba(255,0,229,.15),transparent 65%),
     repeating-linear-gradient(90deg,rgba(0,229,255,.30) 0 1px,transparent 1px 64px),
     repeating-linear-gradient(0deg,rgba(0,102,255,.32) 0 1px,transparent 1px 64px),
     #050510;
+  background-size:auto,4px 220px,auto,auto,auto,auto,auto,auto;
+  background-position:0 0,50% 0,0 0,0 0,0 0,0 0,0 0,0 0;
+  background-repeat:no-repeat,repeat-y,no-repeat,no-repeat,no-repeat,no-repeat,repeat,repeat;
   transform:perspective(650px) rotateX(56deg) scale(2.6);
   transform-origin:50% 62%;
   animation:pageGridMove 2.8s linear infinite;
 }
 @keyframes pageGridMove{
-  from{background-position:0 0,0 0,0 0,0 0,0 0}
-  to{background-position:0 0,0 0,0 0,0 0,0 64px}
+  from{background-position:0 0,50% 0,0 0,0 0,0 0,0 0,0 0,0 0}
+  to{background-position:0 0,50% 220px,0 0,0 0,0 0,0 0,0 64px}
 }
 ::selection{background:var(--fuchsia);color:#fff}
 ::-webkit-scrollbar{width:11px}
